@@ -1,62 +1,84 @@
 ---
 # Overview slide (built from these fields). `weight` sets the project's order and number.
-title: "Welding, Testing, and Redesigning a Formula SAE Space Frame"
+title: "Redesigning a Formula SAE Space Frame for Four-Wheel Drive"
 short: "FSAE Space Frame"
 weight: 1
 draft: true
 context: "MIT Motorsports · Formula SAE"
-blurb: "Welded the MY24 steel space frame, correlated a 1D FEA model to torsion tests, and led the MY25 frame design."
+blurb: "Led the MY25 frame redesign for four-wheel drive and decoupled suspension: lighter, and stiffer than our model predicted."
 outcome: >-
-  I TIG-welded MIT Motorsports' MY24 steel space frame as one of the team's two welders, then led the design of the
-  MY25 frame, using a 1D FEA model I correlated to physical torsion tests to compare frame concepts quickly.
-hero: images/welding-thumbnail.jpg
-heroCaption: "Welding the MY24 frame during MIT's Independent Activities Period (IAP)."
-role: "Frame welder (MY24), frame lead (MY25)"
-team: "To do"
-timeline: "Fall 2023 – to do"
-skills: ["TIG welding", "Jigging", "1D beam FEA", "Torsion testing", "Model–test correlation"]
+  As frame lead, I led the MY25 redesign of MIT Motorsports' steel space frame as the car moved from rear-wheel to
+  four-wheel drive and from four-corner to decoupled suspension. The 31.3 kg frame came out lighter than MY24, and
+  torsion testing measured 1,945 Nm/deg, beating the 1,660 Nm/deg our test-correlated FEA model predicted.
+hero: my25-frame.jpg
+heroCaption: "The MY25 frame, fully jigged and welded in house."
+role: "Frame lead (MY25); frame welder (MY24)"
+team: "4-person frame team"
+timeline: "Fall 2023 – Spring 2025"
+skills: ["Space frame design", "1D beam FEA", "Torsion testing", "Model–test correlation", "TIG welding", "Jig design"]
 contributions:
-  - "Learned TIG welding from scratch, then welded the MY24 frame with one other welder in an eight-day build"
-  - "Modeled MY24 in 1D FEA and correlated it to torsion tests in three configurations"
-  - "Led the MY25 frame design, using the correlated model for rapid iteration"
+  - "Led the MY25 frame redesign around four-wheel drive and decoupled suspension"
+  - "Correlated a 1D FEA model to MY24 torsion tests and used it to predict MY25 stiffness"
+  - "Learned TIG welding and welded the MY24 frame with one other welder in an eight-day build"
 ---
 
-{{< slide title="Building MY24: from first welds to a rolling frame" >}}
+{{< slide title="Designing MY25 around four-wheel drive and decoupled suspension" >}}
 {{< text >}}
-I started TIG welding in the fall, progressing from straight beads to butt and lap joints.
+Moving from rear-wheel to four-wheel drive and from four-corner to decoupled suspension meant laying out a new frame rather than iterating on MY24.
 
-By IAP I was one of the team's two frame welders. About four teammates jigged each tube to precise angles and distances, and in eight days we welded every tube in the frame.
+- **31.3 kg** (26 kg tubes + 5.3 kg tabs), lighter than MY24
+- **12.5 in** CG height, **51%** rear weight bias
+- Suspension points within **±0.1 in**, fully jigged and welded in house
+- Lap-sim sensitivities (points per inch of CG, per % weight bias) and a full-scale ergonomics jig guided the layout
 
-{{< todo >}}This project was drafted from your blog posts: check every claim and rewrite in your own voice.{{< /todo >}}
+{{< todo >}}Add MY24's frame mass so "lighter" has a number, and one line on what 4WD and decoupled suspension changed in the frame.{{< /todo >}}
 {{< /text >}}
-{{< visuals cols="2" fit="cover" >}}
-{{< pimg src="content_pics/welding-progression/1weld.jpg" caption="Early practice weld, fall 2023" >}}
-{{< pimg src="content_pics/welding-progression/6weld.jpg" caption="After a semester of practice" >}}
-{{< pimg src="content_pics/frame-welding/main-hoop-jig.jpg" caption="Main hoop and rear basket jig" >}}
-{{< pimg src="content_pics/frame-welding/rolling.jpg" caption="The powder-coated frame at Rolling, with the team" >}}
+{{< visuals cols="2" >}}
+{{< pimg src="my25-cad.png" caption="MY25 frame CAD, tubes colored by size, with the battery volumes in orange" wide="true" >}}
+{{< pimg src="cg-sensitivity.png" caption="Lap-sim sensitivity to CG height" >}}
+{{< pimg src="ergonomics-jig.jpg" caption="Full-scale ergonomics jig" >}}
 {{< /visuals >}}
 {{< /slide >}}
 
 {{< slide title="A frame model correlated to torsion tests" >}}
 {{< text >}}
-We measured MY24's torsional stiffness in three configurations: rules minimum, with diagonal braces, and with braces plus the battery. I modeled the same cases with 1D beam elements, representing the battery as its aluminum structural plates.
+To design MY25 with confidence, I first modeled MY24 with 1D beam elements and compared it to torsion tests in three configurations: rules minimum, with diagonal braces, and with braces plus the battery.
 
-- Braces and battery raised stiffness from **900 to 2,000 Nm/deg**
+- Braces and battery raised MY24's stiffness from **900 to 2,000 Nm/deg**
 - Measured stiffness was **68–83%** of the FEA prediction, since the 1D model ignores tube bending
-- The model ranked all three configurations correctly: a fast way to compare frame concepts
+- The model ranked every configuration correctly, so a scaled version became our MY25 design tool
 
 {{< todo >}}Fix the chart: the blue "Torsionator" points are labeled with the FEA values.{{< /todo >}}
 {{< /text >}}
 {{< visuals >}}
-{{< pimg src="content_pics/frame-FEA/MY24-Torsion.png" caption="Measured vs. FEA torsional stiffness for the three MY24 configurations, with the 1D model and load case" >}}
+{{< pimg src="content_pics/frame-FEA/MY24-Torsion.png" caption="MY24: measured vs. FEA torsional stiffness, with the 1D model and load case" >}}
 {{< /visuals >}}
 {{< /slide >}}
 
-{{< slide title="Designing MY25" >}}
+{{< slide title="Validation: MY25 came out stiffer than predicted" >}}
 {{< text >}}
-{{< todo >}}MY25 objectives (stiffness and mass targets, rule changes, battery packaging), the key design decisions and how the model informed them, and how MY25 performed: measured vs. predicted stiffness, mass, competition results, and what you would do differently.{{< /todo >}}
+Applying a 75% correction from the MY24 tests, the model predicted **1,368 Nm/deg** with cockpit diagonals and **1,660 Nm/deg** with the battery installed.
+
+Torsion testing measured **1,273** and **1,945 Nm/deg**: within 7% of prediction without the battery and 17% stiffer with it.
+
+{{< todo >}}How MY25 did at competition, and what you would change in the next frame.{{< /todo >}}
 {{< /text >}}
-{{< visuals >}}
-{{< pimg src="content_pics/frame-FEA/MY25-frame.png" caption="MY25 frame design in progress, fall 2024" >}}
+{{< visuals cols="2" >}}
+{{< pimg src="my25-stiffness.png" caption="MY25 stiffness: FEA, 75% of FEA, and measured" >}}
+{{< pimg src="torsion-test.jpg" caption="MY25 on the torsion rig" >}}
+{{< /visuals >}}
+{{< /slide >}}
+
+{{< slide title="Building it: from first welds to precision jigs" >}}
+{{< text >}}
+I learned TIG welding as a freshman and was one of two welders on MY24, which we finished in an eight-day IAP build.
+
+For MY25 the whole frame was jigged and welded in house; milled aluminum jig blocks set each suspension tab's height and angles.
+{{< /text >}}
+{{< visuals cols="2" fit="cover" >}}
+{{< pimg src="content_pics/welding-progression/6weld.jpg" caption="TIG welds after a semester of practice" >}}
+{{< pimg src="content_pics/frame-welding/rolling.jpg" caption="MY24 at Rolling, with the team" >}}
+{{< pimg src="my25-welding.jpg" caption="MY25 tubes fixtured for welding" >}}
+{{< pimg src="tab-jig.jpg" caption="Milled jig block for suspension tabs" >}}
 {{< /visuals >}}
 {{< /slide >}}
