@@ -1,0 +1,28 @@
+{{- /* Standalone Portfolio page (content/portfolio/_index.md). Placeholder layout until the format is designed. */ -}}
+{{ define "main" }}
+
+<div class="py-14">
+
+	<article class="prose lg:prose-lg">
+
+		<header class="not-prose mb-14">
+
+			<h1 class="text-4xl font-bold">{{ .Title }}</h1>
+
+			{{- with .Params.description }}
+			<p class="font-bold my-6">{{ . }}</p>
+			{{- end }}
+
+		</header>
+
+		<div id="content">
+
+			{{- .Content -}}
+
+		</div>
+
+	</article>
+
+</div>
+
+{{ end }}

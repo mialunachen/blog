@@ -28,13 +28,13 @@ summaryLength = '20' # <- 20 words are approximately 160 characters
 		pageRef = '/about'
 		weight = 15
 	[[menu.main]]
-		name = 'Tags'
+		name = 'Portfolio'
+		pageRef = '/portfolio'
+		weight = 17
+	[[menu.main]]
+		name = 'Categories'
 		pageRef = '/tags'
 		weight = 20
-	[[menu.main]]
-		name = 'Taxonomy'
-		pageRef = '/categories'
-		weight = 25
 
 # Allow raw HTML (image blocks, iframes, styles) inside Markdown posts
 [markup.goldmark.renderer]
