@@ -1,7 +1,7 @@
 ---
 title: "About"
 date: 2023-10-06T20:37:29+07:00
-description: "Hi there! I'm Mia, an sophomore studying meche at MIT. Welcome to my site and click here to learn more :)"
+description: "Hi there! I'm Mia, a senior studying meche at MIT. Welcome to my site and click here to learn more :)"
 image: images/profile_pic_cropped.jpg
 tags: ["feature"]
 draft: false
