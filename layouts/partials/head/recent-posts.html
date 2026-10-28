@@ -1,0 +1,19 @@
+{{- /*
+  Collapsible "Recent Post" sidebar (button lives in partials/content/aside.html).
+  The saved state is applied here in <head> so pages don't flash the open sidebar on load.
+*/ -}}
+<script>
+  try { if (localStorage.getItem('hideRecentPosts') === '1') document.documentElement.classList.add('recent-collapsed'); } catch (e) {}
+</script>
+<style>
+  .recent-collapsed #recent-posts-list { display: none; }
+
+  /* Desktop: sidebar shrinks to a strip on the right and the content takes the full width */
+  @media (min-width: 768px) {
+    .recent-collapsed main .grid:has(> aside) { grid-template-columns: minmax(0, 1fr) auto; }
+    .recent-collapsed main .grid:has(> aside) > :not(aside) { grid-column: auto; }
+    .recent-collapsed main .grid:has(> aside) .prose { max-width: none; }
+    .recent-collapsed #recent-posts-header { flex-direction: column; gap: 1rem; }
+    .recent-collapsed #recent-posts-header h2 { order: 1; margin: 0; writing-mode: vertical-rl; }
+  }
+</style>

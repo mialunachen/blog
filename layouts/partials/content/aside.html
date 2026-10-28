@@ -1,6 +1,6 @@
 <div class="lg:sticky lg:top-8"><div class="space-y-6">
 
-		<div class="flex items-center mb-8">
+		<div id="recent-posts-header" class="flex items-center mb-8">
 			<h2 class="font-bold text-xl mr-auto">Recent Post</h2>
 			<button id="recent-posts-toggle" type="button" class="rounded-full border px-4 py-1 text-sm bg-zinc-100 hover:bg-zinc-200 cursor-pointer" aria-controls="recent-posts-list" aria-expanded="true">Hide</button>
 		</div>
@@ -15,21 +15,22 @@
 
 		</div>
 
-		{{- /* Hide/show the list; the visitor's choice is remembered across pages. */}}
+		{{- /* Collapse/expand the sidebar; styles and the saved state are in partials/head/recent-posts.html. */}}
 		<script>
 		(function () {
 			var key = 'hideRecentPosts';
-			var list = document.getElementById('recent-posts-list');
+			var root = document.documentElement;
 			var button = document.getElementById('recent-posts-toggle');
-			function setHidden(hidden) {
-				list.hidden = hidden;
-				button.textContent = hidden ? 'Show' : 'Hide';
-				button.setAttribute('aria-expanded', String(!hidden));
+			function render() {
+				var collapsed = root.classList.contains('recent-collapsed');
+				button.textContent = collapsed ? 'Show' : 'Hide';
+				button.setAttribute('aria-expanded', String(!collapsed));
 			}
-			try { setHidden(localStorage.getItem(key) === '1'); } catch (e) {}
+			render();
 			button.addEventListener('click', function () {
-				setHidden(!list.hidden);
-				try { localStorage.setItem(key, list.hidden ? '1' : '0'); } catch (e) {}
+				var collapsed = root.classList.toggle('recent-collapsed');
+				try { localStorage.setItem(key, collapsed ? '1' : '0'); } catch (e) {}
+				render();
 			});
 		})();
 		</script>
