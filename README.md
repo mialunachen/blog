@@ -44,8 +44,8 @@ Publish (builds the site, updates the live website, and backs up this source rep
 | --- | --- |
 | Posts | `content/posts/<year>/<name>.md` |
 | About page | `content/about.md` |
-| Portfolio cover | `content/portfolio/_index.md` (layout: `layouts/portfolio/list.html`) |
-| Portfolio projects | `content/portfolio/<project>/index.md`, with that project's images in the same folder (layout: `layouts/portfolio/single.html`) |
+| Portfolio cover slide | `content/portfolio/_index.md` (layout: `layouts/portfolio/list.html`, styles: `assets/css/portfolio.css`) |
+| Portfolio projects | `content/portfolio/<project>/index.md`, with that project's images in the same folder |
 | "Categories" labels (these are Hugo *tags*; URL is `/tags/`) | `content/tags/_index.md`, plus `content/tags/<tag>/_index.md` to fix a tag's display name |
 | Images (thumbnails, profile pics) | `assets/images/` |
 | Images used inside posts | `assets/content_pics/<post-folder>/` — reference them as `/content_pics/<post-folder>/<file>` |
@@ -70,26 +70,42 @@ Everything in `assets/` is also published as-is (see `[module.mounts]` in `hugo.
 ```
 
 Raw HTML is allowed in posts (`markup.goldmark.renderer.unsafe = true`).
+The About page is pinned to the top of the home page because it has the `feature` tag.
 
 ## Portfolio
 
-Follows the [MIT MechE CommKit portfolio guidelines](https://mitcommlab.mit.edu/meche/commkit/portfolio/): one project
-per page, in the order title → outcome → hero visual → role/skills → motivation and technical details, with visuals
-doing most of the talking. Each project's summary fields (outcome, role, team, contributions, skills, hero image) live in
-its front matter; the Markdown body holds the sections and figures.
+One page (`/portfolio/`) that scrolls through 16:9 slides like a slide deck, following the
+[MIT MechE CommKit portfolio guidelines](https://mitcommlab.mit.edu/meche/commkit/portfolio/): a cover slide, a contents
+slide, then for each project an overview slide (title, outcome, contribution, hero image, role/team/timeline, skills)
+followed by a few detail slides. Projects are ordered by `weight`.
+
+- The **overview slide** is built from the project's front matter in `content/portfolio/<project>/index.md`.
+- The **detail slides** are the Markdown body:
 
 ```markdown
+{{</* slide title="A frame model correlated to torsion tests" */>}}
+{{</* text */>}}
+Short paragraph, then bullets. Keep it brief: the visuals carry the slide.
+{{</* todo */>}}Yellow drafting note: delete before publishing{{</* /todo */>}}
+{{</* /text */>}}
+{{</* visuals cols="2" fit="cover" */>}}            <!-- cols: wrap into a grid; fit="cover": crop photos to fill -->
 {{</* pimg src="pack-render.png" caption="Image in this project's folder" */>}}
 {{</* pimg src="content_pics/frame-FEA/MY25-frame.png" caption="...or anywhere in assets/" */>}}
-
-{{</* prow */>}}                       <!-- side by side (stacks on phones) -->
-{{</* pimg src="a.jpg" caption="..." */>}}
-{{</* youtube Jp5ZYukhFeg */>}}
-{{</* /prow */>}}
-
-{{</* todo */>}}Yellow drafting note: delete before publishing{{</* /todo */>}}
+{{</* pvideo id="fD5DXWP6z3A" caption="Plays on the site; a thumbnail with a link in the PDF" */>}}
+{{</* /visuals */>}}
+{{</* /slide */>}}
 ```
 
-A missing image shows a dashed "Add image" box. The whole portfolio is `draft: true` (hidden from the live site and the
-menu). To publish it, remove every `todo` note and set `draft: false` in `_index.md` and in each project's `index.md`.
-The About page is pinned to the top of the home page because it has the `feature` tag.
+Text takes the left third of a slide and visuals the right two thirds (`layout="even"` on `slide` makes them equal);
+leave out `text` or `visuals` for a full-width slide. In the preview, a slide with too much content gets a red outline,
+and a missing image shows a dashed "Add image" box.
+
+**PDF and PowerPoint:** run `.\export-portfolio` to write `exports\Mia-Luna-Chen-Portfolio.pdf` (one slide per
+13.333 × 7.5 in page, links clickable) and `exports\Mia-Luna-Chen-Portfolio.pptx` (one picture per slide). Visitors can
+also click "Download PDF" on the page, which prints it the same way.
+
+The whole portfolio is `draft: true`: hidden from the live site and the menu. To publish it, remove every `todo` note
+and set `draft: false` in `_index.md` and in each project's `index.md`.
+
+If a style change in `assets/css/` doesn't show up in `hugo server`, stop and restart it (Hugo sometimes misses changes
+to files inside OneDrive).

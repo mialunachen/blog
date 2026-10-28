@@ -1,13 +1,13 @@
 {{- /*
   Portfolio image. Looks for `src` in the page's own folder first, then in assets/.
   Large photos are resized so pages load quickly. A missing image shows a dashed "Add image" box.
+  Images load eagerly (no lazy loading) so every slide is ready when printing to PDF.
 
   @context {page}   page
   @context {string} src
   @context {string} alt
   @context {int}    width  (optional) max width in px, default 1600
   @context {string} fill   (optional) crop to a fixed size, e.g. "900x675 Center"
-  @context {bool}   eager  (optional) load immediately instead of lazily
 */ -}}
 {{- $img := false -}}
 {{- with .src -}}
@@ -29,7 +29,7 @@
       {{- $out = .Resize (printf "%dx" ($.width | default 1600)) -}}
     {{- end -}}
   {{- end -}}
-  <img src="{{ $out.RelPermalink }}"{{ if $raster }} width="{{ $out.Width }}" height="{{ $out.Height }}"{{ end }} alt="{{ $.alt }}"{{ if not $.eager }} loading="lazy"{{ end }}>
+  <img src="{{ $out.RelPermalink }}"{{ if $raster }} width="{{ $out.Width }}" height="{{ $out.Height }}"{{ end }} alt="{{ $.alt }}">
 {{- else -}}
   <div class="pf-missing">Add image: {{ .src | default "(not set yet)" }}</div>
 {{- end -}}

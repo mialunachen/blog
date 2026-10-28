@@ -1,0 +1,15 @@
+{{- /*
+  YouTube video for portfolio slides. Plays on the website; in the PDF it becomes a thumbnail linking to the video.
+  Usage:  {{< pvideo id="fD5DXWP6z3A" caption="First atomization of GRCop-42" >}}
+*/ -}}
+{{- $id := .Get "id" -}}
+{{- $caption := .Get "caption" -}}
+<figure class="pf-fig">
+	<div class="pf-video-frame">
+		<iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}" title="{{ $caption | default "Video" | plainify }}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<a class="pf-video-print" href="https://youtu.be/{{ $id }}"><img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" alt=""><span>▶ Video: youtu.be/{{ $id }}</span></a>
+	</div>
+	{{- with $caption }}
+	<figcaption>{{ . | markdownify }}</figcaption>
+	{{- end }}
+</figure>

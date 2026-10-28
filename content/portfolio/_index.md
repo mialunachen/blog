@@ -6,10 +6,18 @@ draft: true
 menus:
   main:
     weight: 17
+# Projects are shown as slides on this one page, not as separate pages.
+cascade:
+  - build:
+      render: never
+      list: always
+    _target:
+      kind: page
 
 name: "Mia Luna Chen"
 tagline: "Mechanical Engineering, MIT"
 email: "mialuna@mit.edu"
+website: "mialunachen.github.io"
 # resume: "https://drive.google.com/..."   # link to an up-to-date resume PDF
 ---
 

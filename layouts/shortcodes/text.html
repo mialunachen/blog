@@ -1,0 +1,2 @@
+{{- /* Text column of a portfolio slide (Markdown). Usage: {{< text >}} Short paragraph, bullets... {{< /text >}} */ -}}
+<div class="pf-text">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>

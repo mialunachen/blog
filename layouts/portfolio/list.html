@@ -1,59 +1,93 @@
-{{- /* Portfolio cover page (content/portfolio/_index.md): name, contact, short story, then one card per project. */ -}}
+{{- /*
+  Portfolio deck (content/portfolio/_index.md): cover slide, contents slide, then for each project (ordered by
+  `weight`) an overview slide built from its front matter followed by the slides in its Markdown body.
+*/ -}}
 {{ define "main" }}
+{{- $cover := . -}}
+{{- $projects := .Pages.ByWeight -}}
 
 <div class="pf">
 
-	<section class="pf-cover">
+	<div class="pf-toolbar">
+		<span>Prints one slide per page: choose "Save as PDF" in the print dialog.</span>
+		<button type="button" class="pf-button" onclick="window.print()">Download PDF</button>
+	</div>
 
-		<div>
-			<p class="pf-eyebrow">{{ .Params.eyebrow | default "Engineering Portfolio" }}</p>
-			<h1>{{ .Params.name | default site.Params.author.name }}</h1>
-			{{- with .Params.tagline }}
-			<p class="pf-lede">{{ . }}</p>
-			{{- end }}
-			<ul class="pf-contact">
-				{{- with .Params.email }}
-				<li><a href="mailto:{{ . }}">{{ . }}</a></li>
+	<div class="pf-deck">
+
+		<section class="pf-slide pf-cover">
+			<div>
+				<p class="pf-eyebrow">{{ .Params.eyebrow | default "Engineering Portfolio" }}</p>
+				<h1>{{ .Params.name | default site.Params.author.name }}</h1>
+				{{- with .Params.tagline }}
+				<p class="pf-lede">{{ . }}</p>
 				{{- end }}
-				{{- with .Params.resume }}
-				<li><a href="{{ . }}" target="_blank" rel="noopener">Resume</a></li>
-				{{- end }}
-				<li><a href="{{ site.Home.RelPermalink }}">{{ (urls.Parse site.BaseURL).Host }}</a></li>
-			</ul>
-		</div>
-
-		<div class="pf-intro">
-			{{- .Content -}}
-		</div>
-
-	</section>
-
-	<section class="pf-grid">
-
-		{{- range $i, $p := .Pages.ByWeight }}
-		<a class="pf-card" href="{{ .RelPermalink }}">
-			<div class="pf-card-media">
-				{{- partial "portfolio/img.html" (dict "page" . "src" (.Params.thumb | default .Params.hero) "fill" "900x675 Center" "alt" .Title) -}}
-			</div>
-			<div class="pf-card-body">
-				<p class="pf-eyebrow">{{ printf "%02d" (add $i 1) }}{{ with .Params.context }} · {{ . }}{{ end }}</p>
-				<h2>{{ .Title }}</h2>
-				{{- with .Params.blurb }}
-				<p>{{ . }}</p>
-				{{- end }}
-				{{- with .Params.skills }}
-				<ul class="pf-chips">
-					{{- range first 4 . }}
-					<li>{{ . }}</li>
+				<ul class="pf-contact">
+					{{- with .Params.email }}
+					<li><a href="mailto:{{ . }}">{{ . }}</a></li>
+					{{- end }}
+					{{- with .Params.resume }}
+					<li><a href="{{ . }}" target="_blank" rel="noopener">Resume</a></li>
+					{{- end }}
+					{{- with .Params.website }}
+					<li><a href="https://{{ . }}">{{ . }}</a></li>
 					{{- end }}
 				</ul>
+			</div>
+			<div class="pf-intro">
+				{{- .Content -}}
+			</div>
+		</section>
+
+		<section class="pf-slide">
+			<header class="pf-slide-head">
+				<p class="pf-eyebrow">Contents</p>
+				<h3>Selected projects</h3>
+			</header>
+			<div class="pf-index-grid">
+				{{- range $projects }}
+				<a class="pf-card" href="#{{ .File.ContentBaseName }}">
+					<div class="pf-card-media">
+						{{- partial "portfolio/img.html" (dict "page" . "src" (.Params.thumb | default .Params.hero) "fill" "800x600 Center" "alt" .Title) -}}
+					</div>
+					<div class="pf-card-body">
+						<p class="pf-eyebrow">{{ printf "%02d" .Weight }}{{ with .Params.short }} · {{ . }}{{ end }}</p>
+						<h4>{{ .Title }}</h4>
+						{{- with .Params.blurb }}
+						<p>{{ . }}</p>
+						{{- end }}
+					</div>
+				</a>
 				{{- end }}
 			</div>
-		</a>
+			{{- partial "portfolio/slide-foot.html" $cover }}
+		</section>
+
+		{{- range $projects }}
+		{{ partial "portfolio/overview.html" . }}
+		{{ .Content }}
 		{{- end }}
 
-	</section>
+	</div>
 
 </div>
+
+{{- if hugo.IsDevelopment }}
+<script>
+	// Preview only: outline slides whose content doesn't fit (see .pf-overflow in portfolio.css).
+	(function () {
+		function check() {
+			var fixed = window.matchMedia('(min-width: 768px)').matches;
+			document.querySelectorAll('.pf-slide').forEach(function (slide) {
+				var parts = [slide].concat([].slice.call(slide.querySelectorAll('.pf-text, .pf-ov-text')));
+				var over = fixed && parts.some(function (el) { return el.scrollHeight > el.clientHeight + 2; });
+				slide.classList.toggle('pf-overflow', over);
+			});
+		}
+		window.addEventListener('load', check);
+		window.addEventListener('resize', check);
+	})();
+</script>
+{{- end }}
 
 {{ end }}

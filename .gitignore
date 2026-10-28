@@ -1,3 +1,6 @@
 # Hugo build cache and lock file (regenerated automatically)
 resources/_gen/
 .hugo_build.lock
+
+# Portfolio PDF/PowerPoint exports (regenerate with .\export-portfolio)
+exports/
