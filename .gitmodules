@@ -1,0 +1,7 @@
+[submodule "themes/pehtheme-hugo"]
+	path = themes/pehtheme-hugo
+	url = https://github.com/fauzanmy/pehtheme-hugo.git
+[submodule "public"]
+	path = public
+	url = https://github.com/mialunachen/mialunachen.github.io.git
+	branch = main

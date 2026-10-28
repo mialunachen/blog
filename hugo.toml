@@ -1,0 +1,49 @@
+baseURL = 'https://mialunachen.github.io/'
+languageCode = 'en-us'
+title = 'mia luna chen'
+theme = 'pehtheme-hugo'
+
+summaryLength = '20' # <- 20 words are approximately 160 characters
+
+[params]
+	# Meta description, not exceeding 160 characters, used for the meta description within the HTML head
+	description = 'Pehtheme Hugo Lite: A minimalist Hugo theme, built with TailwindCSS, for efficient performance and minimalism.'
+	mainSections = 'posts'
+
+[params.author]
+	name = 'Mia Chen'
+	bio = 'Mechanical Engineer'
+	avatar = '/images/profile_pic_square.jpg'
+
+[pagination]
+	pagerSize = 6 # <- Set the desired number of posts per page
+
+[menu] # Menu management
+	[[menu.main]]
+		name = 'Home'
+		pageRef = '/'
+		weight = 10
+	[[menu.main]]
+		name = 'About'
+		pageRef = '/about'
+		weight = 15
+	[[menu.main]]
+		name = 'Tags'
+		pageRef = '/tags'
+		weight = 20
+	[[menu.main]]
+		name = 'Taxonomy'
+		pageRef = '/categories'
+		weight = 25
+
+# Allow raw HTML (image blocks, iframes, styles) inside Markdown posts
+[markup.goldmark.renderer]
+	unsafe = true
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.116.0"
+  [module.mounts] # Directing the assets folder to static: everything in assets/ is also published as-is.
+  	source = 'assets'
+  	target = 'static'
