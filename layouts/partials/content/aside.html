@@ -1,12 +1,38 @@
 <div class="lg:sticky lg:top-8"><div class="space-y-6">
 
-		<h2 class="font-bold text-xl mb-8">Recent Post</h2>
+		<div class="flex items-center mb-8">
+			<h2 class="font-bold text-xl mr-auto">Recent Post</h2>
+			<button id="recent-posts-toggle" type="button" class="rounded-full border px-4 py-1 text-sm bg-zinc-100 hover:bg-zinc-200 cursor-pointer" aria-controls="recent-posts-list" aria-expanded="true">Hide</button>
+		</div>
+
+		<div id="recent-posts-list" class="space-y-6">
 
 		{{ range where .Site.RegularPages "Type" "posts" | first 5}}
 
 			{{- partial "content/list-post.html" . -}}
 
 		{{ end }}
+
+		</div>
+
+		{{- /* Hide/show the list; the visitor's choice is remembered across pages. */}}
+		<script>
+		(function () {
+			var key = 'hideRecentPosts';
+			var list = document.getElementById('recent-posts-list');
+			var button = document.getElementById('recent-posts-toggle');
+			function setHidden(hidden) {
+				list.hidden = hidden;
+				button.textContent = hidden ? 'Show' : 'Hide';
+				button.setAttribute('aria-expanded', String(!hidden));
+			}
+			try { setHidden(localStorage.getItem(key) === '1'); } catch (e) {}
+			button.addEventListener('click', function () {
+				setHidden(!list.hidden);
+				try { localStorage.setItem(key, list.hidden ? '1' : '0'); } catch (e) {}
+			});
+		})();
+		</script>
 
 	</div>
 

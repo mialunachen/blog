@@ -21,8 +21,10 @@ Hugo source for **https://mialunachen.github.io**.
 
 Preview locally (auto-reloads as you edit), then open http://localhost:1313:
 ```
-hugo server
+hugo server --renderToMemory
 ```
+(`--renderToMemory` keeps preview files out of `public/`; without it, Hugo writes test pages into the live-site folder.
+`deploy` cleans that up anyway, but this keeps `public/` tidy.)
 
 Write a new post:
 ```
