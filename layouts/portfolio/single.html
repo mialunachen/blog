@@ -1,0 +1,82 @@
+{{- /*
+  One portfolio project per page, in "inverted pyramid" order (MIT MechE CommKit):
+  title -> outcome -> hero visual -> role/team/timeline -> contribution & skills -> details (the Markdown body).
+*/ -}}
+{{ define "main" }}
+
+<div class="pf">
+
+	<a class="pf-back" href="{{ .CurrentSection.RelPermalink }}">← All projects</a>
+
+	<header class="pf-head">
+		{{- with .Params.context }}
+		<p class="pf-eyebrow">{{ . }}</p>
+		{{- end }}
+		<h1>{{ .Title }}</h1>
+		{{- with .Params.outcome }}
+		<p class="pf-outcome">{{ . | markdownify }}</p>
+		{{- end }}
+	</header>
+
+	<figure class="pf-hero">
+		{{- partial "portfolio/img.html" (dict "page" . "src" .Params.hero "width" 1800 "alt" (.Params.heroCaption | default .Title | plainify) "eager" true) }}
+		{{- with .Params.heroCaption }}
+		<figcaption>{{ . | markdownify }}</figcaption>
+		{{- end }}
+	</figure>
+
+	<dl class="pf-facts">
+		{{- with .Params.role }}<div><dt>Role</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
+		{{- with .Params.team }}<div><dt>Team</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
+		{{- with .Params.timeline }}<div><dt>Timeline</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
+		{{- with .Params.tools }}<div><dt>Tools</dt><dd>{{ delimit . ", " | markdownify }}</dd></div>{{ end }}
+	</dl>
+
+	<section class="pf-role">
+		{{- with .Params.contributions }}
+		<div>
+			<h2>My contribution</h2>
+			<ul class="pf-list">
+				{{- range . }}
+				<li>{{ . | markdownify }}</li>
+				{{- end }}
+			</ul>
+		</div>
+		{{- end }}
+		{{- with .Params.skills }}
+		<div>
+			<h2>Skills</h2>
+			<ul class="pf-chips">
+				{{- range . }}
+				<li>{{ . }}</li>
+				{{- end }}
+			</ul>
+		</div>
+		{{- end }}
+	</section>
+
+	<div class="pf-body prose lg:prose-lg">
+		{{- .Content -}}
+	</div>
+
+	{{- $pages := .CurrentSection.Pages.ByWeight -}}
+	{{- $prev := false -}}
+	{{- $next := false -}}
+	{{- range $i, $p := $pages -}}
+		{{- if eq $p.RelPermalink $.RelPermalink -}}
+			{{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end -}}
+			{{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end -}}
+		{{- end -}}
+	{{- end }}
+	<nav class="pf-pager">
+		{{- with $prev }}
+		<a class="pf-prev" href="{{ .RelPermalink }}"><span>← Previous project</span>{{ .Title }}</a>
+		{{- end }}
+		{{- with $next }}
+		<a class="pf-next" href="{{ .RelPermalink }}"><span>Next project →</span>{{ .Title }}</a>
+		{{- end }}
+	</nav>
+
+</div>
+
+{{ end }}

@@ -7,4 +7,9 @@
 {{- partialCached "head/css.html" . -}}
 {{- partialCached "head/favicon.html" . -}}
 {{- partialCached "head/recent-posts.html" . -}}
+{{- if eq .Section "portfolio" }}
+  {{- with resources.Get "css/portfolio.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end }}
+{{- end }}
 {{- /* template "_internal/google_analytics.html" . */ -}}

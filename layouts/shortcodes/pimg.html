@@ -1,0 +1,12 @@
+{{- /*
+  Portfolio figure. The image can live next to the page's index.md or anywhere in assets/.
+  Usage:  {{< pimg src="pack-render.png" caption="Full pack in the car" >}}
+          {{< pimg src="content_pics/frame-FEA/MY25-frame.png" caption="..." >}}
+*/ -}}
+{{- $caption := .Get "caption" -}}
+<figure class="pf-fig">
+  {{- partial "portfolio/img.html" (dict "page" .Page "src" (.Get "src") "alt" (.Get "alt" | default (plainify $caption))) }}
+  {{- with $caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

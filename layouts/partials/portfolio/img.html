@@ -1,0 +1,35 @@
+{{- /*
+  Portfolio image. Looks for `src` in the page's own folder first, then in assets/.
+  Large photos are resized so pages load quickly. A missing image shows a dashed "Add image" box.
+
+  @context {page}   page
+  @context {string} src
+  @context {string} alt
+  @context {int}    width  (optional) max width in px, default 1600
+  @context {string} fill   (optional) crop to a fixed size, e.g. "900x675 Center"
+  @context {bool}   eager  (optional) load immediately instead of lazily
+*/ -}}
+{{- $img := false -}}
+{{- with .src -}}
+  {{- with $.page.Resources.Get . -}}
+    {{- $img = . -}}
+  {{- else -}}
+    {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+      {{- $img = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $img -}}
+  {{- $out := . -}}
+  {{- $raster := in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType -}}
+  {{- if and $raster (ne .MediaType.SubType "gif") -}}
+    {{- if $.fill -}}
+      {{- $out = .Fill $.fill -}}
+    {{- else if gt .Width ($.width | default 1600) -}}
+      {{- $out = .Resize (printf "%dx" ($.width | default 1600)) -}}
+    {{- end -}}
+  {{- end -}}
+  <img src="{{ $out.RelPermalink }}"{{ if $raster }} width="{{ $out.Width }}" height="{{ $out.Height }}"{{ end }} alt="{{ $.alt }}"{{ if not $.eager }} loading="lazy"{{ end }}>
+{{- else -}}
+  <div class="pf-missing">Add image: {{ .src | default "(not set yet)" }}</div>
+{{- end -}}

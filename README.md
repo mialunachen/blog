@@ -21,10 +21,11 @@ Hugo source for **https://mialunachen.github.io**.
 
 Preview locally (auto-reloads as you edit), then open http://localhost:1313:
 ```
-hugo server --renderToMemory
+hugo server --renderToMemory --buildDrafts
 ```
 (`--renderToMemory` keeps preview files out of `public/`; without it, Hugo writes test pages into the live-site folder.
-`deploy` cleans that up anyway, but this keeps `public/` tidy.)
+`deploy` cleans that up anyway, but this keeps `public/` tidy. `--buildDrafts` shows pages marked `draft: true`,
+such as the portfolio while it's in progress; drafts are never published.)
 
 Write a new post:
 ```
@@ -43,7 +44,8 @@ Publish (builds the site, updates the live website, and backs up this source rep
 | --- | --- |
 | Posts | `content/posts/<year>/<name>.md` |
 | About page | `content/about.md` |
-| Portfolio page | `content/portfolio/_index.md` (layout: `layouts/portfolio/list.html`) |
+| Portfolio cover | `content/portfolio/_index.md` (layout: `layouts/portfolio/list.html`) |
+| Portfolio projects | `content/portfolio/<project>/index.md`, with that project's images in the same folder (layout: `layouts/portfolio/single.html`) |
 | "Categories" labels (these are Hugo *tags*; URL is `/tags/`) | `content/tags/_index.md`, plus `content/tags/<tag>/_index.md` to fix a tag's display name |
 | Images (thumbnails, profile pics) | `assets/images/` |
 | Images used inside posts | `assets/content_pics/<post-folder>/` — reference them as `/content_pics/<post-folder>/<file>` |
@@ -68,4 +70,26 @@ Everything in `assets/` is also published as-is (see `[module.mounts]` in `hugo.
 ```
 
 Raw HTML is allowed in posts (`markup.goldmark.renderer.unsafe = true`).
+
+## Portfolio
+
+Follows the [MIT MechE CommKit portfolio guidelines](https://mitcommlab.mit.edu/meche/commkit/portfolio/): one project
+per page, in the order title → outcome → hero visual → role/skills → motivation and technical details, with visuals
+doing most of the talking. Each project's summary fields (outcome, role, team, contributions, skills, hero image) live in
+its front matter; the Markdown body holds the sections and figures.
+
+```markdown
+{{</* pimg src="pack-render.png" caption="Image in this project's folder" */>}}
+{{</* pimg src="content_pics/frame-FEA/MY25-frame.png" caption="...or anywhere in assets/" */>}}
+
+{{</* prow */>}}                       <!-- side by side (stacks on phones) -->
+{{</* pimg src="a.jpg" caption="..." */>}}
+{{</* youtube Jp5ZYukhFeg */>}}
+{{</* /prow */>}}
+
+{{</* todo */>}}Yellow drafting note: delete before publishing{{</* /todo */>}}
+```
+
+A missing image shows a dashed "Add image" box. The whole portfolio is `draft: true` (hidden from the live site and the
+menu). To publish it, remove every `todo` note and set `draft: false` in `_index.md` and in each project's `index.md`.
 The About page is pinned to the top of the home page because it has the `feature` tag.

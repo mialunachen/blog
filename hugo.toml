@@ -28,10 +28,6 @@ summaryLength = '20' # <- 20 words are approximately 160 characters
 		pageRef = '/about'
 		weight = 15
 	[[menu.main]]
-		name = 'Portfolio'
-		pageRef = '/portfolio'
-		weight = 17
-	[[menu.main]]
 		name = 'Categories'
 		pageRef = '/tags'
 		weight = 20
