@@ -5,10 +5,10 @@ short: "FSAE Space Frame"
 weight: 1
 draft: true
 context: "MIT Motorsports · Formula SAE"
-blurb: "Led the MY25 frame redesign for four-wheel drive and decoupled suspension: lighter, and stiffer than our model predicted."
+blurb: "Led the MY25 frame redesign for four-wheel drive and decoupled suspension: 18% lighter, and stiffer than our model predicted."
 outcome: >-
   As frame lead, I led the MY25 redesign of MIT Motorsports' steel space frame as the car moved from rear-wheel to
-  four-wheel drive and from four-corner to decoupled suspension. The 31.3 kg frame came out lighter than MY24, and
+  four-wheel drive and from four-corner to decoupled suspension. The 31.3 kg frame came out 18% lighter than MY24's 38 kg, and
   torsion testing measured 1,945 Nm/deg, beating the 1,660 Nm/deg our test-correlated FEA model predicted.
 hero: my25-frame.jpg
 heroCaption: "The MY25 frame, fully jigged and welded in house."
@@ -26,12 +26,12 @@ contributions:
 {{< text >}}
 Moving from rear-wheel to four-wheel drive and from four-corner to decoupled suspension meant laying out a new frame rather than iterating on MY24.
 
-- **31.3 kg** (26 kg tubes + 5.3 kg tabs), lighter than MY24
+- **31.3 kg** (26 kg tubes + 5.3 kg tabs), **18% lighter** than MY24's 38 kg
 - **12.5 in** CG height, **51%** rear weight bias
 - Suspension points within **±0.1 in**, fully jigged and welded in house
 - Lap-sim sensitivities (points per inch of CG, per % weight bias) and a full-scale ergonomics jig guided the layout
 
-{{< todo >}}Add MY24's frame mass so "lighter" has a number, and one line on what 4WD and decoupled suspension changed in the frame.{{< /todo >}}
+{{< todo >}}Add one line on what four-wheel drive and decoupled suspension changed in the frame.{{< /todo >}}
 {{< /text >}}
 {{< visuals cols="2" >}}
 {{< pimg src="my25-cad.png" caption="MY25 frame CAD, tubes colored by size, with the battery volumes in orange" wide="true" >}}
@@ -61,7 +61,9 @@ Applying a 75% correction from the MY24 tests, the model predicted **1,368 Nm/de
 
 Torsion testing measured **1,273** and **1,945 Nm/deg**: within 7% of prediction without the battery and 17% stiffer with it.
 
-{{< todo >}}How MY25 did at competition, and what you would change in the next frame.{{< /todo >}}
+MY25 went on to place **9th** at competition.
+
+{{< todo >}}What you would change in the next frame.{{< /todo >}}
 {{< /text >}}
 {{< visuals cols="2" >}}
 {{< pimg src="my25-stiffness.png" caption="MY25 stiffness: FEA, 75% of FEA, and measured" >}}
