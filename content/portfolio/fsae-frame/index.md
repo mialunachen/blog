@@ -3,7 +3,7 @@
 title: "Redesigning a Formula SAE Space Frame for Four-Wheel Drive"
 short: "FSAE Space Frame"
 weight: 1
-draft: true
+draft: false
 context: "MIT Motorsports · Formula SAE"
 blurb: "Led the MY25 frame redesign for four-wheel drive: 18% lighter, and stiffer than our model predicted."
 outcome: >-

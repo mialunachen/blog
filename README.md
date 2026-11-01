@@ -105,8 +105,8 @@ and a missing image shows a dashed "Add image" box.
 13.333 × 7.5 in page, links clickable) and `exports\Mia-Luna-Chen-Portfolio.pptx` (one picture per slide). Visitors can
 also click "Download PDF" on the page, which prints it the same way.
 
-The whole portfolio is `draft: true`: hidden from the live site and the menu. To publish it, remove every `todo` note
-and set `draft: false` in `_index.md` and in each project's `index.md`.
+The portfolio is live. To hide it (and its menu link) again, set `draft: true` in `_index.md`; a new project stays
+hidden while its own `index.md` says `draft: true`. Remove any `todo` notes before publishing.
 
 If a style change in `assets/css/` doesn't show up in `hugo server`, stop and restart it (Hugo sometimes misses changes
 to files inside OneDrive).

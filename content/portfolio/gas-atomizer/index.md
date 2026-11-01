@@ -3,7 +3,7 @@
 title: "Making Metal Powder In-House to Prototype Fusion Reactor Alloys"
 short: "PSFC Gas Atomizer"
 weight: 2
-draft: true
+draft: false
 context: "MIT Plasma Science and Fusion Center · Research"
 blurb: "Helped design and build the lab's first high-pressure gas atomizer, making alloy powder for fusion research at a fraction of commercial cost."
 outcome: >-

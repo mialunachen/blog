@@ -3,7 +3,7 @@
 title: "Design of MY26 Battery Pack"
 short: "FSAE Battery"
 weight: 3
-draft: true
+draft: false
 context: "MIT Motorsports · Formula SAE"
 blurb: "Co-led the team's first 600 V pack: the most energy-dense in team history, in its first carbon fiber battery box."
 outcome: >-

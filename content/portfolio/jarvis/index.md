@@ -3,7 +3,7 @@
 title: "Mean-Line and Compressor Design for a 3D-Printed Turbojet"
 short: "JARVIS Turbojet"
 weight: 4
-draft: true
+draft: false
 context: "MIT JARVIS Challenge · De Florez Award, 1st Prize"
 blurb: "Led cycle analysis and compressor design for a clean-sheet turbojet that won 1st prize in MIT's de Florez undergraduate design awards."
 outcome: >-
