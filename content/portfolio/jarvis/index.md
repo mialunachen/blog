@@ -4,28 +4,27 @@ title: "Mean-Line and Compressor Design for a 3D-Printed Turbojet"
 short: "JARVIS Turbojet"
 weight: 4
 draft: true
-context: "Safran JARVIS Competition · MIT Team Fast & Fractured"
-blurb: "Set the engine's design point and designed the 3D-printed titanium compressor for a student-built turbojet that lit on propane and Jet-A."
+context: "MIT JARVIS Challenge · De Florez Award, 1st Prize"
+blurb: "Led cycle analysis and compressor design for a clean-sheet turbojet that won 1st prize in MIT's de Florez undergraduate design awards."
 outcome: >-
-  Our five-person team designed, built and hot-fire tested a 41 lb turbojet sized for 164 lbf of thrust. I worked on
-  the mean-line design that set its design point and on its 3D-printed titanium radial compressor (pressure ratio 3,
-  79% polytropic efficiency). The engine lit on propane and Jet-A before the turbine rotor seized against its stator.
+  Our five-person team designed, built and tested a 100 lbf turbojet from a clean sheet in one semester, winning 1st
+  prize for undergraduate design at MIT Mechanical Engineering's de Florez Awards. I led the engine's cycle analysis and
+  its mean-line and compressor design. The engine started on propane and transitioned to Jet-A before a rotor lock
+  ended testing just short of steady state.
 hero: hot-fire.jpg
 heroCaption: "Hot-fire test of the Fast & Fractured engine."
 contributions:
-  - "Worked on the mean-line design that set the engine's design point"
-  - "Designed the single-stage radial compressor and checked it with FEA and CFD"
-  - "Balanced the rotor and fully manufactured a subscale combustor in house with the team"
+  - "Led the cycle analysis in GasTurb, setting pressure ratio, mass flow and burner temperature"
+  - "Designed the centrifugal compressor in Concepts NREC and sized it with FEA and CFD"
+  - "Fabricated and tested a subscale combustor and balanced the rotor with the team"
 ---
 
 {{< slide title="Setting the design point and designing the compressor" >}}
 {{< text >}}
 Every component has to agree on one operating point before any part can be designed.
 
-- The mean-line design set pressure ratio 3 and a 1100 K turbine inlet, for 164 lbf of predicted thrust at ~63,000 rpm
-- The single-stage compressor is 3D-printed titanium, 79% efficient, and checked for strength and stall at 65,000 rpm
-
-{{< todo >}}Say which parts of the mean-line design were yours, and add the timeline.{{< /todo >}}
+- Cycle analysis set a pressure ratio of 3 and a 1100 K turbine inlet to meet the thrust and efficiency targets
+- The single-stage centrifugal compressor is 3D-printed titanium, 79% efficient, and checked for strength and stall at 65,000 rpm
 {{< /text >}}
 {{< visuals cols="2" >}}
 {{< pimg src="engine-section.png" caption="Engine flow path: compressor, combustor, turbine" >}}
@@ -35,15 +34,13 @@ Every component has to agree on one operating point before any part can be desig
 {{< /visuals >}}
 {{< /slide >}}
 
-{{< slide title="Built in house, tested, and what went wrong" >}}
+{{< slide title="Built, tested, and the question it left me" >}}
 {{< text >}}
-We fully manufactured a subscale combustor, which lit on its first fire test, and balanced the rotor ourselves.
+We fabricated and tested a subscale combustor and balanced the rotor ourselves.
 
-In hot-fire tests the engine lit on propane and Jet-A, but the turbine rotor rubbed its stator and locked: part tolerances plus thermal growth used up a 0.05 mm hot clearance.
+The engine started consistently on propane and transitioned to Jet-A, with exhaust temperatures near the predicted 900 K. A rotor lock ended tests just short of steady state; we traced it to thermal expansion closing the labyrinth seal's clearance.
 
-**Lesson:** design clearances around as-built tolerances, and measure parts before the first run.
-
-{{< todo >}}Put the lesson in your own words.{{< /todo >}}
+Impeller stress caps tip speed, and with it a single stage's pressure rise. Can additive manufacturing move that limit?
 {{< /text >}}
 {{< visuals cols="2" fit="cover" >}}
 {{< pimg src="subscale-combustor-machining.jpg" caption="Machining the subscale combustor" >}}

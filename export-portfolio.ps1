@@ -43,7 +43,8 @@ try {
     Write-Host 'Saving PDF...' -ForegroundColor Cyan
     # A fresh Edge profile each run, so this never attaches to (or waits on) another Edge window.
     $profileDir = Join-Path $env:TEMP ('portfolio-export-' + [guid]::NewGuid())
-    $edgeArgs = @('--headless=new', '--disable-gpu', "--user-data-dir=`"$profileDir`"", '--no-pdf-header-footer',
+    # Slide-sized window, so the page's text-fitting script runs at the same layout the PDF prints
+    $edgeArgs = @('--headless=new', '--disable-gpu', '--window-size=1280,720', "--user-data-dir=`"$profileDir`"", '--no-pdf-header-footer',
         '--virtual-time-budget=15000', "--print-to-pdf=`"$pdf`"", $url)
     $p = Start-Process -FilePath $edge -ArgumentList $edgeArgs -PassThru -WindowStyle Hidden
     if (-not $p.WaitForExit(120000)) {

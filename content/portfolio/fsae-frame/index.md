@@ -7,9 +7,9 @@ draft: true
 context: "MIT Motorsports · Formula SAE"
 blurb: "Led the MY25 frame redesign for four-wheel drive: 18% lighter, and stiffer than our model predicted."
 outcome: >-
-  As frame lead, I redesigned MIT Motorsports' steel space frame for the car's move to four-wheel drive and decoupled
-  suspension. The MY25 frame was 18% lighter than MY24 and stiffer than our test-correlated model predicted, and the
-  car placed 9th of 100 teams at competition.
+  As frame lead, I redesigned MIT Motorsports' steel space frame for the team's first four-wheel drive car, with
+  decoupled suspension. The MY25 frame was 18% lighter than MY24 and stiffer than our test-correlated model predicted,
+  and the car placed 9th of 100 teams at Formula SAE Michigan 2025.
 hero: my25-frame.jpg
 heroCaption: "The MY25 frame, jigged and welded in house."
 contributions:
@@ -24,12 +24,11 @@ Four-wheel drive and decoupled suspension called for a new frame layout, not an 
 
 - **31.3 kg**, down from 38 kg
 - Lap-sim trade studies and a full-scale ergonomics jig set the layout
-- Jigged and welded in house, with suspension points within ±0.1 in
-
-{{< todo >}}One line on what four-wheel drive and decoupled suspension changed in the frame.{{< /todo >}}
+- Jigged and TIG-welded in house, with suspension points within ±0.1 in
 {{< /text >}}
 {{< visuals cols="2" >}}
-{{< pimg src="my25-cad.png" caption="MY25 frame CAD, tubes colored by size, battery volumes in orange" wide="true" >}}
+{{< pimg src="my25-cad.png" caption="MY25 frame CAD, tubes colored by size, battery volumes in orange" >}}
+{{< pimg src="images/welding-thumbnail.jpg" caption="TIG welding the frame" >}}
 {{< pimg src="ergonomics-jig.jpg" caption="Full-scale ergonomics jig" >}}
 {{< pimg src="my25-welding.jpg" caption="MY25 tubes fixtured for welding" >}}
 {{< /visuals >}}
@@ -40,8 +39,6 @@ Four-wheel drive and decoupled suspension called for a new frame layout, not an 
 I correlated a 1D FEA model to MY24 torsion tests: measured stiffness was 68–83% of the prediction, and the model ranked every configuration correctly.
 
 Scaled the same way, it predicted MY25 at 1,660 Nm/deg. The finished frame measured **1,945 Nm/deg**, 17% stiffer than predicted.
-
-{{< todo >}}What you would change in the next frame.{{< /todo >}}
 {{< /text >}}
 {{< visuals split="2-1" >}}
 {{< pimg src="my24-torsion.png" caption="MY24: torsion tests vs. FEA" >}}
