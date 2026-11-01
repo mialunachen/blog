@@ -22,4 +22,4 @@ website: "mialunachen.github.io"
 resume: "Mia-Chen-Resume.pdf"
 ---
 
-Growing up, I watched the Blue Angels trail smoke across the sky and toured the engine rooms of my dad's Navy ship, wondering what gives such huge machines their power. At MIT, that question has drawn me to the power source of every machine I've worked on, from a Formula SAE battery pack to the compressor of a turbojet. Next, I want to push small gas turbines to higher pressure ratios by using additive manufacturing to move the stress limit of the spinning impeller.
+I'm a senior in Mechanical Engineering at MIT with a passion for hands-on design and fabrication: a Formula SAE frame and battery pack, the compressor of a 3D-printed jet engine, and lab hardware for fusion materials research. I'm especially drawn to turbomachinery and compressible flow, and to how additive manufacturing could push small gas turbines to higher pressure ratios.

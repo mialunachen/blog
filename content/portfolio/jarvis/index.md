@@ -34,13 +34,13 @@ Every component has to agree on one operating point before any part can be desig
 {{< /visuals >}}
 {{< /slide >}}
 
-{{< slide title="Built, tested, and the question it left me" >}}
+{{< slide title="Built in house, tested, and what went wrong" >}}
 {{< text >}}
-We fabricated and tested a subscale combustor and balanced the rotor ourselves.
+We fully manufactured a subscale combustor, which lit on its first fire test, and balanced the rotor ourselves.
 
-The engine started consistently on propane and transitioned to Jet-A, with exhaust temperatures near the predicted 900 K. A rotor lock ended tests just short of steady state; we traced it to thermal expansion closing the labyrinth seal's clearance.
+In hot-fire tests the engine lit on propane and Jet-A, but the turbine rotor rubbed its stator and locked: part tolerances plus thermal growth used up a 0.05 mm hot clearance.
 
-Impeller stress caps tip speed, and with it a single stage's pressure rise. Can additive manufacturing move that limit?
+**Lesson:** design clearances around as-built tolerances, and measure parts before the first run.
 {{< /text >}}
 {{< visuals cols="2" fit="cover" >}}
 {{< pimg src="subscale-combustor-machining.jpg" caption="Machining the subscale combustor" >}}
