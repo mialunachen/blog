@@ -29,7 +29,7 @@ I sized the nozzle's expansion ratio for the target exit Mach number, then SLA-p
 {{< todo >}}This project was drafted from your blog posts: check every claim.{{< /todo >}}
 {{< /text >}}
 {{< visuals split="2-1" >}}
-{{< pimg src="expansion-ratio.webp" caption="Exit Mach number, temperature and pressure vs. expansion ratio" >}}
+{{< pimg src="expansion-ratio.png" caption="Exit Mach number, temperature and pressure vs. expansion ratio" >}}
 {{< pimg src="printed-nozzles.png" caption="SLA-printed nozzles" >}}
 {{< /visuals >}}
 {{< /slide >}}

@@ -44,7 +44,7 @@ Scaled the same way, it predicted MY25 at 1,660 Nm/deg. The finished frame measu
 {{< todo >}}What you would change in the next frame.{{< /todo >}}
 {{< /text >}}
 {{< visuals split="2-1" >}}
-{{< pimg src="my24-torsion.webp" caption="MY24: torsion tests vs. FEA" >}}
+{{< pimg src="my24-torsion.png" caption="MY24: torsion tests vs. FEA" >}}
 {{< pimg src="my25-stiffness.png" caption="MY25: FEA, scaled prediction, and measured" >}}
 {{< /visuals >}}
 {{< /slide >}}
