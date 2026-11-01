@@ -1,6 +1,6 @@
 ---
 # Overview slide (built from these fields). `weight` sets the project's order and number.
-title: "MY26 Battery"
+title: "Design of MY26 Battery Pack"
 short: "FSAE Battery"
 weight: 3
 draft: true

@@ -38,9 +38,9 @@ Every component has to agree on one operating point before any part can be desig
 {{< text >}}
 We fully manufactured a subscale combustor, which lit on its first fire test, and balanced the rotor ourselves.
 
-In hot-fire tests the engine lit on propane and Jet-A, but the turbine rotor rubbed its stator and locked: part tolerances plus thermal growth used up a 0.05 mm hot clearance.
+In hot-fire tests the engine started consistently on propane and transitioned to Jet-A, but a rotor lock ended tests just short of steady state. We traced it to thermal expansion closing the labyrinth seal's clearance.
 
-**Lesson:** design clearances around as-built tolerances, and measure parts before the first run.
+**Lesson:** size clearances for hot running conditions, not just cold assembly.
 {{< /text >}}
 {{< visuals cols="2" fit="cover" >}}
 {{< pimg src="subscale-combustor-machining.jpg" caption="Machining the subscale combustor" >}}
