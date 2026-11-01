@@ -2,9 +2,11 @@
   One portfolio slide. Put a {{< text >}} block and/or a {{< visuals >}} block inside.
   Usage:  {{< slide title="A frame model correlated to torsion tests" >}} ... {{< /slide >}}
   Optional: layout="even"  (text and visuals get equal width; default is 1/3 text, 2/3 visuals)
+            layout="wide"  (1/4 text, 3/4 visuals: for big figures with little text)
 */ -}}
 {{- $p := .Page -}}
-<section class="pf-slide pf-detail{{ if eq (.Get "layout") "even" }} pf-even{{ end }}">
+{{- $layout := .Get "layout" -}}
+<section class="pf-slide pf-detail{{ if eq $layout "even" }} pf-even{{ else if eq $layout "wide" }} pf-wide-visuals{{ end }}">
 	<header class="pf-slide-head">
 		<p class="pf-eyebrow">{{ printf "%02d" $p.Weight }} · {{ $p.Params.short | default $p.Title }}</p>
 		{{- with .Get "title" }}

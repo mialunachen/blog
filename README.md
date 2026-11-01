@@ -76,7 +76,7 @@ The About page is pinned to the top of the home page because it has the `feature
 
 One page (`/portfolio/`) that scrolls through 16:9 slides like a slide deck, following the
 [MIT MechE CommKit portfolio guidelines](https://mitcommlab.mit.edu/meche/commkit/portfolio/): a cover slide, a contents
-slide, then for each project an overview slide (title, outcome, contribution, hero image, role/team/timeline, skills)
+slide, then for each project an overview slide (title, outcome, my contribution, hero image: the CommKit "inverted pyramid")
 followed by a few detail slides. Projects are ordered by `weight`.
 
 - The **overview slide** is built from the project's front matter in `content/portfolio/<project>/index.md`.
@@ -96,7 +96,8 @@ Short paragraph, then bullets. Keep it brief: the visuals carry the slide.
 {{</* /slide */>}}
 ```
 
-Text takes the left third of a slide and visuals the right two thirds (`layout="even"` on `slide` makes them equal);
+Text takes the left third of a slide and visuals the right two thirds (`layout="even"` on `slide` makes them equal,
+`layout="wide"` gives visuals three quarters; `wide="true"` on a `pimg` spans a full row of a `cols` grid);
 leave out `text` or `visuals` for a full-width slide. In the preview, a slide with too much content gets a red outline,
 and a missing image shows a dashed "Add image" box.
 

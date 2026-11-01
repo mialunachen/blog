@@ -1,4 +1,4 @@
-{{- /* A project's first slide, built from its front matter: outcome, contribution, hero image, facts, skills. */ -}}
+{{- /* A project's first slide, built from its front matter: title, outcome, contribution, hero image. */ -}}
 <section class="pf-slide pf-overview" id="{{ .File.ContentBaseName }}">
 	<div class="pf-ov-text">
 		<p class="pf-eyebrow">{{ printf "%02d" .Weight }}{{ with .Params.context }} · {{ . }}{{ end }}</p>
@@ -21,20 +21,5 @@
 		<figcaption>{{ . | markdownify }}</figcaption>
 		{{- end }}
 	</figure>
-	<div class="pf-ov-meta">
-		<dl class="pf-facts">
-			{{- with .Params.role }}<div><dt>Role</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
-			{{- with .Params.team }}<div><dt>Team</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
-			{{- with .Params.timeline }}<div><dt>Timeline</dt><dd>{{ . | markdownify }}</dd></div>{{ end }}
-			{{- with .Params.tools }}<div><dt>Tools</dt><dd>{{ delimit . ", " | markdownify }}</dd></div>{{ end }}
-		</dl>
-		{{- with .Params.skills }}
-		<ul class="pf-chips">
-			{{- range . }}
-			<li>{{ . }}</li>
-			{{- end }}
-		</ul>
-		{{- end }}
-	</div>
 	{{- partial "portfolio/slide-foot.html" .CurrentSection }}
 </section>

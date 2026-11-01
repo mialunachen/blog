@@ -1,7 +1,8 @@
 {{- /*
   Image/video area of a portfolio slide: {{< pimg >}} and {{< pvideo >}} side by side.
   Optional: cols="1", "2" or "3"  (wrap into a grid, e.g. 4 images as 2x2; cols="1" stacks them)
+            split="2-1"           (two items side by side, the first twice as wide)
             fit="cover"           (crop photos to fill their boxes; default shows the whole image)
 */ -}}
 {{- $cols := .Get "cols" -}}
-<div class="pf-visuals{{ with $cols }} pf-cols-{{ . }}{{ end }}{{ if eq (.Get "fit") "cover" }} pf-fit-cover{{ end }}">{{ .Inner }}</div>
+<div class="pf-visuals{{ with $cols }} pf-cols-{{ . }}{{ end }}{{ if eq (.Get "split") "2-1" }} pf-split-2-1{{ end }}{{ if eq (.Get "fit") "cover" }} pf-fit-cover{{ end }}">{{ .Inner }}</div>
