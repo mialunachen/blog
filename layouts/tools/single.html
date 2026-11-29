@@ -13,6 +13,9 @@
     {{- with .Params.description }}
     <p class="tool-lead">{{ . }}</p>
     {{- end }}
+    {{- with site.Params.author }}
+    <p class="tool-byline">By <a href="{{ "about/" | relURL }}">{{ .fullName | default .name }}</a></p>
+    {{- end }}
   </header>
 
   {{- with .Params.tool }}

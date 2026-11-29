@@ -52,6 +52,8 @@ Publish (builds the site, updates the live website, and backs up this source rep
 | Images (thumbnails, profile pics) | `assets/images/` |
 | Images used inside posts | `assets/content_pics/<post-folder>/` — reference them as `/content_pics/<post-folder>/<file>` |
 | Site settings, menu, author | `hugo.toml` |
+| Search-engine tags (description, link previews, structured data, Google Search Console code) | `layouts/partials/head/seo.html`; the home-page description and `googleSiteVerification` are in `hugo.toml`, each page's comes from its `description:` front matter |
+| robots.txt (points search engines to the sitemap) | `layouts/robots.txt` |
 | Layout changes vs. the stock theme | `layouts/` (files here override `themes/pehtheme-hugo/layouts/`) |
 
 Everything in `assets/` is also published as-is (see `[module.mounts]` in `hugo.toml`), so `assets/content_pics/foo.jpg` is served at `/content_pics/foo.jpg`.

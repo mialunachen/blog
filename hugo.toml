@@ -5,13 +5,20 @@ theme = 'pehtheme-hugo'
 
 summaryLength = '20' # <- 20 words are approximately 160 characters
 
+# Publishes robots.txt (layouts/robots.txt): lets search engines crawl everything and points them to the sitemap.
+enableRobotsTXT = true
+
 [params]
-	# Meta description, not exceeding 160 characters, used for the meta description within the HTML head
-	description = 'Pehtheme Hugo Lite: A minimalist Hugo theme, built with TailwindCSS, for efficient performance and minimalism.'
+	# Meta description, not exceeding 160 characters: the snippet search engines show for the home page
+	description = 'Mia Luna Chen, mechanical engineering at MIT: projects in additive manufacturing, Formula SAE and robotics, plus free engineering tools.'
 	mainSections = 'posts'
+	# Google Search Console ownership check: paste the content="..." value from its "HTML tag" method here, then deploy.
+	googleSiteVerification = ''
 
 [params.author]
 	name = 'Mia Chen'
+	fullName = 'Mia Luna Chen' # used for the byline on tool pages and in search-engine metadata
+	affiliation = 'Massachusetts Institute of Technology'
 	bio = 'Mechanical Engineer'
 	avatar = '/images/profile_pic_square.jpg'
 

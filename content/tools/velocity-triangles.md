@@ -1,6 +1,6 @@
 ---
 title: "Velocity Triangle Plotter"
-description: "Plot single or composite turbomachinery velocity triangles, dimensionally or non-dimensionally, and read off φ, ψ and reaction."
+description: "Free online plotter for compressor and turbine velocity triangles: single or composite, mean line or hub to tip, with φ, ψ and reaction."
 date: 2026-11-28
 image: images/tools/velocity-triangles.svg
 # The interactive plotter: layouts/partials/tools/velocity-triangles.html + assets/js/tools/velocity-triangles.js

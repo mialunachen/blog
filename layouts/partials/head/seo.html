@@ -1,0 +1,59 @@
+{{- /*
+  Search-engine and link-preview metadata for every page (included from layouts/partials/head.html):
+  canonical URL, author, Google Search Console verification (params.googleSiteVerification in hugo.toml),
+  Open Graph / Twitter card tags, and JSON-LD structured data: a Person + WebSite on the home page and a
+  WebApplication on each tool page (content/tools/*.md with a `tool:` parameter).
+*/ -}}
+{{- $p := .page }}
+{{- $desc := .desc }}
+{{- $title := cond $p.IsHome site.Title (printf "%s | %s" $p.Title site.Title) }}
+{{- $a := site.Params.author }}
+{{- $author := $a.fullName | default $a.name }}
+
+{{- /* Link previews can't show SVG, so fall back to the profile picture for SVG page images. */}}
+{{- $img := "" }}
+{{- with $p.Params.image }}{{ if not (strings.HasSuffix (lower .) ".svg") }}{{ $img = . | absURL }}{{ end }}{{ end }}
+{{- if not $img }}{{ with $a.avatar }}{{ $img = . | absURL }}{{ end }}{{ end }}
+
+<link rel="canonical" href="{{ $p.Permalink }}">
+<meta name="author" content="{{ $author }}">
+{{- with site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+<meta property="og:type" content="{{ if and $p.IsPage (eq $p.Section "posts") }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ $p.Permalink }}">
+{{- with $img }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
+<meta name="twitter:card" content="summary">
+
+{{- $person := dict "@type" "Person" "name" $author "url" site.Home.Permalink }}
+{{- with $a.name }}{{ if ne . $author }}{{ $person = merge $person (dict "alternateName" .) }}{{ end }}{{ end }}
+{{- with $a.avatar }}{{ $person = merge $person (dict "image" (. | absURL)) }}{{ end }}
+{{- with $a.affiliation }}{{ $person = merge $person (dict "affiliation" (dict "@type" "CollegeOrUniversity" "name" .)) }}{{ end }}
+
+{{- $graph := slice }}
+{{- if $p.IsHome }}
+  {{- $graph = $graph | append (dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink "description" $desc "author" $person) }}
+  {{- $graph = $graph | append $person }}
+{{- else if and $p.IsPage $p.Params.tool }}
+  {{- $graph = $graph | append (dict
+      "@type" "WebApplication"
+      "name" $p.Title
+      "description" $desc
+      "url" $p.Permalink
+      "applicationCategory" "EducationalApplication"
+      "operatingSystem" "Any (runs in a web browser)"
+      "browserRequirements" "Requires JavaScript"
+      "isAccessibleForFree" true
+      "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+      "datePublished" ($p.Date.Format "2006-01-02")
+      "author" $person
+    ) }}
+{{- end }}
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}
