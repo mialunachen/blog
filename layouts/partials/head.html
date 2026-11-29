@@ -12,4 +12,9 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
   {{- end }}
 {{- end }}
+{{- if and (eq .Section "tools") .IsPage }}
+  {{- with resources.Get "css/tools.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end }}
+{{- end }}
 {{- /* template "_internal/google_analytics.html" . */ -}}

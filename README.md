@@ -46,6 +46,8 @@ Publish (builds the site, updates the live website, and backs up this source rep
 | About page | `content/about.md` |
 | Portfolio cover slide | `content/portfolio/_index.md` (layout: `layouts/portfolio/list.html`, styles: `assets/css/portfolio.css`) |
 | Portfolio projects | `content/portfolio/<project>/index.md`, with that project's images in the same folder |
+| Tools page (`/tools/`) | `content/tools/_index.md` (layout: `layouts/tools/list.html`) |
+| A tool, e.g. the velocity triangle plotter | `content/tools/velocity-triangles.md` (notes shown under the tool; `tool:` in its front matter picks `layouts/partials/tools/<name>.html` + `assets/js/tools/<name>.js`; styles: `assets/css/tools.css`) |
 | "Categories" labels (these are Hugo *tags*; URL is `/tags/`) | `content/tags/_index.md`, plus `content/tags/<tag>/_index.md` to fix a tag's display name |
 | Images (thumbnails, profile pics) | `assets/images/` |
 | Images used inside posts | `assets/content_pics/<post-folder>/` — reference them as `/content_pics/<post-folder>/<file>` |

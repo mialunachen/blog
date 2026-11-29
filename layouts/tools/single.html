@@ -1,0 +1,40 @@
+{{- /*
+  A tool page (content/tools/<name>.md). Front matter `tool: <name>` pulls in the interactive part from
+  layouts/partials/tools/<name>.html and its script from assets/js/tools/<name>.js; the Markdown body is shown
+  below the tool as notes. Styles for the whole section are in assets/css/tools.css.
+*/ -}}
+{{ define "main" }}
+{{- partial "content/breadcrumb.html" . -}}
+
+<div class="tool-page mb-14">
+
+  <header class="tool-head">
+    <h1 class="text-4xl font-bold leading-normal">{{ .Title }}</h1>
+    {{- with .Params.description }}
+    <p class="tool-lead">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- with .Params.tool }}
+    {{- partial (printf "tools/%s.html" .) $ -}}
+
+    {{- with resources.Get (printf "js/tools/%s.js" .) }}
+      {{- if eq hugo.Environment "development" }}
+  <script src="{{ .RelPermalink }}"></script>
+      {{- else }}
+        {{- with . | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+
+  {{- with .Content }}
+  <article class="tool-notes prose lg:prose-lg">
+    {{ . }}
+  </article>
+  {{- end }}
+
+</div>
+
+{{ end }}
