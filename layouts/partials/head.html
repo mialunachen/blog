@@ -23,4 +23,5 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
   {{- end }}
 {{- end }}
-{{- /* template "_internal/google_analytics.html" . */ -}}
+{{- /* Google Analytics (ID in hugo.toml under [services.googleAnalytics]); production builds only, so `hugo server` isn't tracked. */ -}}
+{{- if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end -}}

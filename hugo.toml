@@ -25,6 +25,11 @@ enableRobotsTXT = true
 [pagination]
 	pagerSize = 6 # <- Set the desired number of posts per page
 
+# Google Analytics 4: paste the measurement ID (looks like G-XXXXXXXXXX). It's only added to the live site,
+# never to the local preview, so your own editing doesn't count as visits.
+[services.googleAnalytics]
+	ID = 'G-435N5PT0Z9'
+
 [menu] # Menu management
 	[[menu.main]]
 		name = 'Home'

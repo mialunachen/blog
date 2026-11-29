@@ -54,6 +54,7 @@ Publish (builds the site, updates the live website, and backs up this source rep
 | Site settings, menu, author | `hugo.toml` |
 | Search-engine tags (description, link previews, structured data, Google Search Console code) | `layouts/partials/head/seo.html`; the home-page description and `googleSiteVerification` are in `hugo.toml`, each page's comes from its `description:` front matter |
 | robots.txt (points search engines to the sitemap) | `layouts/robots.txt` |
+| Google Analytics (visitor stats) | measurement ID in `hugo.toml` under `[services.googleAnalytics]`; added to the live site only, not the local preview |
 | Google Search Console ownership file (keep it, or the site loses its verification) | `assets/googlee258ab30ffa61719.html`, served at `/googlee258ab30ffa61719.html` |
 | Layout changes vs. the stock theme | `layouts/` (files here override `themes/pehtheme-hugo/layouts/`) |
 
