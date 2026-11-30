@@ -47,6 +47,9 @@
           <option value="turb-r50">Turbine stage, R = 50%</option>
           <option value="turb-r0">Turbine stage, impulse (R = 0)</option>
           <option value="comp-fv">Free-vortex compressor: hub, mean, tip</option>
+          <option value="mf-comp">Mixed-flow compressor</option>
+          <option value="cf-comp">Centrifugal compressor (radial exit)</option>
+          <option value="rad-turb">Radial-inflow turbine</option>
           <option value="single">Single: axial inflow to a rotor</option>
         </select>
       </div>
@@ -58,6 +61,16 @@
         <label><input type="radio" name="machine" value="compressor" data-key="machine" checked><span>Compressor</span></label>
         <label><input type="radio" name="machine" value="turbine" data-key="machine"><span>Turbine</span></label>
       </div>
+      <div class="vt-seg" role="radiogroup" aria-label="Flow path">
+        <label><input type="radio" name="flow" value="axial" data-key="flow" checked><span>Axial</span></label>
+        <label><input type="radio" name="flow" value="mixed" data-key="flow"><span>Mixed flow</span></label>
+      </div>
+      <div class="vt-row" data-show="mixed">
+        <label for="vt-rr">Radius ratio</label>
+        <div class="vt-field"><input id="vt-rr" data-key="rr" type="number" step="0.05" min="0" inputmode="decimal" value="1.5"><span class="vt-unit" id="vt-urr"></span></div>
+      </div>
+      <p class="vt-note" id="vt-mixed-note" data-show="mixed"></p>
+      <p class="vt-error" id="vt-err-flow" role="alert"></p>
       <div class="vt-row">
         <label for="vt-define">Define by</label>
         <select id="vt-define" data-key="define">
@@ -67,7 +80,7 @@
       </div>
     </section>
 
-    <section class="vt-group">
+    <section class="vt-group" data-show="axialpath">
       <h3>Radii</h3>
       <div class="vt-seg" role="radiogroup" aria-label="Radii">
         <label><input type="radio" name="span" value="mean" data-key="span" checked><span>Mean line</span></label>
@@ -106,7 +119,7 @@
         <div class="vt-field"><input id="vt-N" data-key="N" type="number" step="100" inputmode="decimal" value="12000"><span class="vt-unit">rpm</span></div>
       </div>
       <div class="vt-row" data-show="urpm">
-        <label for="vt-r">Mean radius</label>
+        <label for="vt-r" id="vt-lr">Mean radius</label>
         <div class="vt-field"><input id="vt-r" data-key="r" type="number" step="0.01" inputmode="decimal" value="0.24"><span class="vt-unit" data-unit="len">m</span></div>
       </div>
       <p class="vt-readout" id="vt-Uout" data-show="urpm"></p>
